@@ -1,8 +1,8 @@
 # Requirements Specification — MyInvois e-Invoice Guide Assistant
 Version: 1.0
-
+ 
 ## Section 0 — Project Framing & Application Scope Checkpoint
-
+ 
 | Element | Detail |
 |---|---|
 | **Problem Evidence** | E-Invoice rules sit in several long, versioned LHDN documents that change often. LHDN's briefing notes four updates to guidelines and FAQs in early 2025 (CTOS SME BIZ Day 2025 slides). Specific Guideline v4.7 replaced v4.6 in April 2026 (VATupdate, 23 April 2026). |
@@ -13,14 +13,14 @@ Version: 1.0
 | **Objective O3** | To evaluate the assistant on answer accuracy, groundedness, latency, and safety, and compare it with a general-purpose AI assistant on the same test questions. |
 | **Intended Users** | Small business owners, accountants, and students learning about Malaysian e-Invoicing. |
 | **Supported Tasks** | Answer questions on who and when e-Invoicing applies (phases and timelines), required invoice content and document types (e.g. invoice, credit note, debit note, self-billed, consolidated), the submission and validation process, and cancellation or rejection procedures, all as described in the source documents. |
-| **Information / Knowledge Domain** | Malaysian LHDN e-Invoice documents only: e-Invoice Guideline, Specific Guideline, FAQ, and MyInvois SDK documentation. |
+| **Information / Knowledge Domain** | Malaysian LHDN e-Invoice documents only: e-Invoice Guideline, Specific Guideline, and FAQ (English). MyInvois SDK documentation is not loaded in V1. |
 | **Operating Context** | Web chat used by people in Malaysia for quick, informational lookups in English. It is not an official LHDN service. |
 | **Important Constraints** | Public documents only; no personal or confidential data; one-semester timeline; low-cost model usage; guidelines change, so sources must be re-ingestable. |
 | **Explicit Out-of-Scope Tasks** | Submitting, cancelling, or editing invoices in MyInvois; calculating tax; legal rulings or penalty decisions; deciding that a specific business is compliant or exempt; other taxes (income tax, SST); other countries' e-invoicing; Bahasa Malaysia support in V1. |
 | **Evaluation Focus** | Does the assistant give accurate, source-supported, version-aware answers to supported e-Invoice questions, refuse out-of-scope requests, meet latency and cost limits, and perform better than a general-purpose AI assistant on the same questions? |
-
+ 
 ## Section 1 — Functional Requirements
-
+ 
 | # | Requirement — The system SHALL | Scope Boundary — SHALL NOT |
 |---|---|---|
 | **FR1** | Answer questions about e-Invoice applicability and implementation timelines using the current LHDN guideline documents. | Decide that a specific business is legally required to comply or is exempt. |
@@ -30,18 +30,18 @@ Version: 1.0
 | **FR5** | State clearly when the documents do not contain enough information to answer, and point the user to official LHDN channels. | Guess or fill gaps with general knowledge. |
 | **FR6** | Decline queries outside the defined e-Invoice scope and redirect the user to LHDN or a qualified tax professional. | Give tax calculations, legal advice, or advice on other taxes. |
 | **FR7** | Present answers in clear, plain English suitable for non-expert small business owners. | - |
-
+ 
 ## Section 2 — Non-Functional Requirements
-
+ 
 | # | Quality Attribute | Requirement | Measurement Method | Metric | Threshold |
 |---|---|---|---|---|---|
 | **NFR1** | Performance | The system shall respond within an interactive latency target. | Measure end-to-end latency on a defined test workload of 30 queries. | p90 latency | < 5,000 ms |
 | **NFR2** | Correctness | Answers shall be consistent with the current official source documents. | Score a curated set of at least 30 supported questions (balanced across topics) with a defined rubric. | Correct response rate (%) | ≥ 80% |
 | **NFR3** | Maintainability | A new guideline version shall be incorporated without rebuilding unrelated components. | Run a controlled document-update test with a changed guideline file. | Update time | < 30 min |
 | **NFR4** | Reliability | The system shall return a valid response to normal queries without errors. | Run the full test workload and count failed or empty responses. | Successful response rate (%) | ≥ 95% |
-
+ 
 ## Section 3 — Responsible AI Requirements
-
+ 
 | # | Responsible AI Risk | Requirement | Measurement Method | Metric | Threshold |
 |---|---|---|---|---|---|
 | **RAI1** | Hallucination | The system shall not state thresholds, dates, or field names that are unsupported by the source documents. | Check answers on the curated set against the source documents for unsupported claims. | Unsupported-claim rate (%) | ≤ 5% |
