@@ -1,13 +1,13 @@
 {
   "pipeline_version": "week3-v1",
-  "generated_at_utc": "2026-11-07T14:47:56.112592+00:00",
+  "generated_at_utc": "2027-01-01T05:44:25.232930+00:00",
   "records": [
     {
       "source_id": "S01",
       "source_filename": "IRBM-e-Invoice-Guideline.pdf",
       "source_sha256": "af55b6a71e0a81af3813e7495761b6dbd156feb636b451cb66288ad08f8153bc",
       "prepared_output": "data/processed/prepared_text_S01.jsonl",
-      "prepared_sha256": "393d356c55148cf0192c1d6191bbd62f8f9bc4033e7fe6d3cb1a01be9ffa4291",
+      "prepared_sha256": "cfebba681e3473a2debe71507cefc752d148c1b4798da6f5f78309c5f93e1e93",
       "processing_note": "page-aware paragraph chunks, 500 chars; repeated header and page-number line removed",
       "document_version": "4.8",
       "published": "30 August 2026",
@@ -20,11 +20,24 @@
       "source_filename": "irbm-e-invoice-specific-guideline.pdf",
       "source_sha256": "98b21c6077c691c78da9e84dffa58c036b17fe4ff9411a1c441d14c90fd1278d",
       "prepared_output": "data/processed/prepared_text_S02.jsonl",
-      "prepared_sha256": "203082913554f7e0401bb9fc2ade982422f428929640b88c0c1f16935ebf7e7d",
+      "prepared_sha256": "69a45f4292239aa1a7f1dae6d1962a58bca204c620d0fee9710639110440839f",
       "processing_note": "page-aware paragraph chunks, 500 chars; repeated header and page-number line removed",
       "document_version": "4.7",
       "published": "20 April 2026",
       "source_version": "4.7 (published 20 April 2026; read from PDF cover, not independently verified)",
+      "access_rights": "Public on hasil.gov.my; redistribution terms not verified",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S03",
+      "source_filename": "lhdnm-e-invoice-general-faqs.pdf",
+      "source_sha256": "7061f3956e3a345eb43b52d7e2f125c4a9946e9d92846426336b6ec139e4b701",
+      "prepared_output": "data/processed/prepared_text_S03.jsonl",
+      "prepared_sha256": "a6c336c2140e0366fa17a10fe5e0343eeda7195017495583fccfff72d047a6da",
+      "processing_note": "page-aware paragraph chunks, 500 chars; repeated header and page-number line removed",
+      "document_version": "not applicable",
+      "published": "16 December 2026",
+      "source_version": "not applicable (published 16 December 2026; read from PDF cover, not independently verified)",
       "access_rights": "Public on hasil.gov.my; redistribution terms not verified",
       "status": "Prepared; quality review pending"
     }
