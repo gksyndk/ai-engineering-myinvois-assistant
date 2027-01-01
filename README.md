@@ -28,7 +28,7 @@ Small business owners, accountants, and students learning about Malaysian e-Invo
 ## Data Sources
 - LHDN e-Invoice Guideline v4.8 (30 Aug 2026) — https://www.hasil.gov.my/wp-content/uploads/IRBM-e-Invoice-Guideline.pdf
 - LHDN e-Invoice Specific Guideline v4.7 (20 Apr 2026) — https://www.hasil.gov.my/wp-content/uploads/irbm-e-invoice-specific-guideline.pdf
-- MyInvois SDK — https://sdk.myinvois.hasil.gov.my/
+- LHDN e-Invoice FAQs (16 Dec 2026) - https://www.hasil.gov.my/wp-content/uploads/lhdnm-e-invoice-general-faqs.pdf
 
 ## Weekly Progress
 | Week | Focus | Deliverable | Status |
