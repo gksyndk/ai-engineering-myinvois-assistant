@@ -1,0 +1,46 @@
+{
+  "pipeline_version": "week3-v1",
+  "generated_at_utc": "2027-01-01T05:45:55.294657+00:00",
+  "data_type": "documents_S03",
+  "configuration": {
+    "source_id": "S03",
+    "chunk_size": 500,
+    "method": "page-aware paragraph",
+    "document_version": "not applicable",
+    "published": "16 December 2026"
+  },
+  "processing_method": "page-aware paragraph chunks of up to 500 characters; header and page-number line removed",
+  "sources": [
+    {
+      "path": "/content/week3_project/data/raw/lhdnm-e-invoice-general-faqs.pdf",
+      "sha256": "7061f3956e3a345eb43b52d7e2f125c4a9946e9d92846426336b6ec139e4b701"
+    }
+  ],
+  "outputs": [
+    "/content/week3_project/data/pipeline_v1/documents_S03/prepared_text.jsonl"
+  ],
+  "source_output_mapping": [
+    {
+      "source": "/content/week3_project/data/raw/lhdnm-e-invoice-general-faqs.pdf",
+      "output": "/content/week3_project/data/pipeline_v1/documents_S03/prepared_text.jsonl"
+    }
+  ],
+  "inspection": {
+    "source": "lhdnm-e-invoice-general-faqs.pdf",
+    "source_id": "S03",
+    "document_version": "not applicable",
+    "pages": 62,
+    "characters": 112495
+  },
+  "validation": {
+    "output_count": 1,
+    "output_sha256": [
+      "c039e07ba3535787b764e4f27818a33d8ed808636be7be00f9e898bed3a00272"
+    ],
+    "output_bytes": [
+      180869
+    ]
+  },
+  "source_version": "Not verified",
+  "access_rights": "Not verified — check before sharing"
+}
