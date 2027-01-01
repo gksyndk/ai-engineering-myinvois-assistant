@@ -11,6 +11,7 @@
 ## 2. Selected Sources
 - S01: LHDN e-Invoice Guideline, Version 4.8 (30 Aug 2026), 62 pages.
 - S02: LHDN e-Invoice Specific Guideline, Version 4.7 (20 Apr 2026), 132 pages.
+- S03: LHDN e-Invoice FAQs, (16 December 2026), 62 pages.
 - Data type: unstructured text (text-based PDF). Pathway A only; other pathways were not run because the project does not use that data.
 
 ## 3. Part B Comparison (Step B3)
@@ -19,9 +20,10 @@ Same input data, same cleaning (extra spaces collapsed), chunk size 500 characte
 | | Approach A: fixed-size chunks | Approach B: page-aware paragraph chunks |
 |---|---|---|
 | Description | Whole document text cut every 500 characters | Text kept per page, repeated header and page-number line removed, paragraphs combined up to 500 characters, page number kept |
-| Chunks from S01 (62 pages) | 151 (average length 499) | 194 (average length 373) |
-| Chunks from S02 (132 pages) | 307 (average length 499) | 382 (average length 382) |
-| Page number preserved | No | Yes (all 62 of 62 S01 pages and 132 of 132 S02 pages covered) |
+| Chunks from S01 (62 pages) | 151 (average length 498) | 194 (average length 372) |
+| Chunks from S02 (132 pages) | 306 (average length 500) | 381 (average length 382) |
+| Chunks from S03 (62 pages) | 225 (average length 499) | 268 (average length 415)
+| Page number preserved | No | Yes (all 62 of 62 S01 pages, 132 of 132 S02 pages, and 62 of 62 S03 pages covered) |
 | Boundary evidence | In S02, chunk 3 ends with "9. T" and chunk 4 starts with "RANSACTIONS WHICH...", so the heading word "TRANSACTIONS" is cut in two. | S01 page 30 chunk (record S01-0098) starts and ends at sentence and caption boundaries and contains no repeated header text. S02 page 64 chunk (record S02-0192) starts at list item "iii." with no mid-word cut. |
 
 **Selected approach:** page-aware paragraph chunks of up to 500 characters.
@@ -76,9 +78,8 @@ Batch. LHDN publishes guidelines as periodic versioned documents, not as a conti
 ## 10. Pipeline Diagram Specification
 Diagram file: `docs/week3_pipeline_diagram.png` (expanded DATA component of `week2_architecture_v1.png`).
 
-SOURCE (S01 and S02 PDFs, green) → INGEST (verify files and approved source list, green) → INSPECT (page count, text per page, version string, blue-grey) → PREPARE (remove repeated header, clean spaces, page-aware paragraph chunks, green) → VALIDATE OUTPUT (files exist, non-empty, SHA-256, orange) → RECORD LINEAGE (source-to-output manifest, purple) → prepared JSONL files, which feed Knowledge Access in the architecture.
+SOURCE (S01, S02, and S03 PDFs, green) → INGEST (verify files and approved source list, green) → INSPECT (page count, text per page, version string, blue-grey) → PREPARE (remove repeated header, clean spaces, page-aware paragraph chunks, green) → VALIDATE OUTPUT (files exist, non-empty, SHA-256, orange) → RECORD LINEAGE (source-to-output manifest, purple) → prepared JSONL files, which feed Knowledge Access in the architecture.
 
-Show S01 and S02 as two input boxes with separate outputs. Mark the two failure points from section 9 in red with their responses.
 
 ## 11. Provenance and Access Caveats
 - Document versions in the Part B manifest (S01 v4.8, S02 v4.7) and the access note were entered manually from the PDF covers and are not independently verified. The Part C `pipeline_manifest.json` files still say "Not verified" for source version and access rights, because the lab's Cell 7 sets that text by default.
